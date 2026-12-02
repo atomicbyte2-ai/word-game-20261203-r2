@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUSEWORD — defuse the bomb with words</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>FUSE<span class="word-accent">WORD</span></h1>
+    <p class="tagline">Defuse the bomb with words. Every word must contain the bomb&rsquo;s fuse letters.</p>
+  </header>
+
+  <main>
+    <section id="play-area" aria-label="game board">
+      <div id="bomb-line">
+        <div id="bomb-icon" aria-hidden="true">BOMB <span id="bomb-num">1</span> / 3</div>
+        <div id="fuse-wrap" aria-label="burning fuse">
+          <div id="fuse-track"><div id="fuse-fill"></div><div id="spark"></div></div>
+          <div id="time-left">90s</div>
+        </div>
+      </div>
+
+      <div id="fuse-letters" aria-label="fuse letters"></div>
+      <p id="fuse-hint">Type a word that contains these letters, in order.</p>
+
+      <div id="score-row">
+        <div class="score-box"><span class="label">SCORE</span><span id="score">0</span></div>
+        <div class="score-box"><span class="label">TARGET</span><span id="target">100</span></div>
+        <div class="score-box"><span class="label">BEST WORD</span><span id="best-word">&mdash;</span></div>
+      </div>
+
+      <div id="target-bar"><div id="target-fill"></div></div>
+
+      <form id="word-form">
+        <input id="word-input" type="text" autocomplete="off" autocapitalize="off"
+               spellcheck="false" maxlength="20" placeholder="type a word, press Enter"
+               aria-label="type a word">
+        <button id="submit-btn" type="submit">DEFUSE</button>
+      </form>
+
+      <p id="feedback" role="status">Type your first word to start the fuse.</p>
+
+      <h2>WORDS THAT WORKED</h2>
+      <ul id="word-list"></ul>
+      <p id="empty-list">No words yet. The fuse is burning&hellip;</p>
+    </section>
+
+    <aside id="howto" aria-label="how to play">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>Each bomb shows <strong>FUSE letters</strong> (e.g. <strong>AT</strong>).</li>
+        <li>Type a real English word that contains those letters <strong>in order</strong>. Other letters may sit between them: <strong>W<span class="hl">A</span>TER</strong> works for AT, <strong>S<span class="hl">TR</span>EET</strong> works for STR.</li>
+        <li>A good word scores points and adds <strong>+4 seconds</strong> to the burning fuse.</li>
+        <li>A bad word costs <strong>&minus;5 seconds</strong> &mdash; and the game tells you why.</li>
+        <li>Reach the bomb&rsquo;s <strong>TARGET score</strong> before the fuse burns out and the bomb is <strong>DEFUSED</strong>. Defuse all 3 bombs to win.</li>
+      </ol>
+      <h3>SCORING</h3>
+      <ul class="legend">
+        <li>1 point per letter</li>
+        <li>J, Q, X, Z worth +4 each</li>
+        <li>6&ndash;7 letters: +2 bonus &nbsp; 8+ letters: +5 bonus</li>
+      </ul>
+      <h3>CONTROLS</h3>
+      <p>Type the word, press <strong>Enter</strong> or click <strong>DEFUSE</strong>.</p>
+      <p class="twist">THE TWIST: the fuse letters are the only rule. One short fuse, one long word, one lucky guess &mdash; that is the whole game.</p>
+      <div id="bomb-tabs" aria-label="bombs"></div>
+    </aside>
+  </main>
+
+  <div id="end-screen" hidden>
+    <div id="end-card">
+      <h2 id="end-title">ALL BOMBS DEFUSED</h2>
+      <p id="end-sub">You beat the clock.</p>
+      <div id="end-stats"></div>
+      <ul id="end-bombs"></ul>
+      <button id="again-btn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="boom-screen" hidden>
+    <div id="boom-card">
+      <h2>BOOM!</h2>
+      <p id="boom-sub">The fuse burned out on bomb 2.</p>
+      <button id="retry-btn" type="button">TRY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

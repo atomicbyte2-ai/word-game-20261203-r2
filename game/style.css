@@ -1,0 +1,206 @@
+/* FUSEWORD — defuse the bomb with words. High-contrast, readable at small size. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #14100c;
+  color: #f5efe4;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 10px 22px 16px; }
+header { text-align: center; margin-bottom: 8px; }
+h1 {
+  margin: 0;
+  font-size: 44px;
+  letter-spacing: 3px;
+  color: #ffb000;
+  text-shadow: 0 3px 0 #7a2e00, 0 6px 14px rgba(0,0,0,.6);
+}
+.word-accent { color: #ff5a3c; }
+.tagline {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffe9a8;
+}
+main { display: flex; gap: 22px; align-items: flex-start; }
+#play-area {
+  flex: 1 1 640px;
+  background: #221a12;
+  border: 3px solid #ffb000;
+  border-radius: 14px;
+  padding: 14px 20px;
+}
+#bomb-line { display: flex; align-items: center; gap: 14px; }
+#bomb-icon {
+  background: #ff5a3c;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#fuse-wrap { flex: 1; }
+#fuse-track {
+  position: relative;
+  height: 18px;
+  background: #3a2c1c;
+  border-radius: 9px;
+  overflow: visible;
+}
+#fuse-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff5a3c, #ffb000);
+  border-radius: 9px;
+}
+#spark {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6bf 0%, #ffb000 45%, #ff5a3c 75%, transparent 100%);
+}
+#time-left { font-size: 26px; font-weight: bold; color: #ffb000; text-align: right; }
+#fuse-letters { display: flex; gap: 10px; justify-content: center; margin: 10px 0 4px; }
+.fuse-tile {
+  width: 58px; height: 58px;
+  display: flex; align-items: center; justify-content: center;
+  background: #ffb000; color: #1a1208;
+  font-size: 36px; font-weight: bold;
+  border-radius: 10px;
+  border-bottom: 5px solid #b97a00;
+}
+#fuse-hint { text-align: center; font-size: 16px; margin: 2px 0 8px; color: #ffe9a8; }
+#score-row { display: flex; gap: 12px; }
+.score-box {
+  flex: 1;
+  background: #14100c;
+  border: 2px solid #6b543a;
+  border-radius: 8px;
+  padding: 5px 10px;
+  text-align: center;
+}
+.score-box .label { display: block; font-size: 12px; color: #c9a86a; letter-spacing: 1px; }
+.score-box span:last-child { font-size: 24px; font-weight: bold; }
+#target-bar { height: 12px; background: #3a2c1c; border-radius: 6px; margin: 6px 0 8px; }
+#target-fill { height: 100%; width: 0%; background: #4ecb5d; border-radius: 6px; }
+#word-form { display: flex; gap: 10px; }
+#word-input {
+  flex: 1;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  border: 3px solid #ffb000;
+  border-radius: 8px;
+  background: #fffdf5;
+  color: #1a1208;
+}
+#word-input:focus { outline: 3px solid #ff5a3c; }
+#submit-btn {
+  font-size: 20px; font-weight: bold;
+  padding: 0 22px;
+  background: #ff5a3c; color: #fff;
+  border: none; border-radius: 8px;
+  cursor: pointer;
+}
+#submit-btn:hover { background: #e04a30; }
+#feedback {
+  min-height: 26px;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 8px 0 4px;
+  text-align: center;
+}
+#feedback.good { color: #4ecb5d; }
+#feedback.bad { color: #ff6b5e; }
+#feedback.neutral { color: #ffe9a8; }
+#play-area h2 { font-size: 15px; letter-spacing: 2px; color: #c9a86a; margin: 6px 0 4px; }
+#word-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  min-height: 40px;
+}
+#word-list li {
+  background: #2f6b34;
+  border: 2px solid #4ecb5d;
+  color: #eaffea;
+  font-size: 19px; font-weight: bold;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+#word-list li .fuse-hit { color: #ffb000; }
+#empty-list { color: #8d7a5c; font-size: 15px; margin: 4px 0 0; }
+
+#howto {
+  flex: 0 0 330px;
+  background: #1d1710;
+  border: 2px solid #6b543a;
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+#howto h2 { margin: 0 0 6px; font-size: 18px; color: #ffb000; letter-spacing: 2px; }
+#howto h3 { margin: 8px 0 3px; font-size: 14px; color: #ffb000; letter-spacing: 1px; }
+#howto ol { margin: 0; padding-left: 22px; font-size: 14px; line-height: 1.35; }
+#howto ol li { margin-bottom: 3px; }
+#howto p { font-size: 14px; line-height: 1.35; margin: 4px 0; }
+#howto .hl { color: #ffb000; }
+#howto .legend { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.35; }
+#howto .twist {
+  background: #3a2c1c;
+  border-left: 5px solid #ff5a3c;
+  padding: 8px 10px;
+  font-weight: bold;
+  color: #ffe9a8;
+}
+#bomb-tabs { display: flex; gap: 8px; margin-top: 8px; }
+.bomb-tab {
+  flex: 1;
+  padding: 8px 4px;
+  font-size: 15px; font-weight: bold;
+  background: #2a2118; color: #c9a86a;
+  border: 2px solid #6b543a; border-radius: 8px;
+  cursor: pointer;
+}
+.bomb-tab.active { background: #ffb000; color: #1a1208; border-color: #ffb000; }
+.bomb-tab.defused { background: #2f6b34; color: #eaffea; border-color: #4ecb5d; }
+
+#end-screen, #boom-screen {
+  position: fixed; inset: 0;
+  background: rgba(10, 6, 2, 0.88);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+#end-screen[hidden], #boom-screen[hidden] { display: none; }
+#end-card, #boom-card {
+  background: #221a12;
+  border: 4px solid #4ecb5d;
+  border-radius: 16px;
+  padding: 28px 34px;
+  text-align: center;
+  max-width: 620px;
+  width: 90%;
+}
+#boom-card { border-color: #ff5a3c; }
+#end-card h2 { margin: 0; font-size: 40px; color: #4ecb5d; }
+#boom-card h2 { margin: 0; font-size: 56px; color: #ff5a3c; }
+#end-sub, #boom-sub { font-size: 19px; color: #ffe9a8; }
+#end-stats { display: flex; gap: 12px; margin: 16px 0; }
+#end-stats .score-box { flex: 1; }
+#end-bombs { list-style: none; padding: 0; text-align: left; font-size: 18px; line-height: 1.7; }
+#end-bombs .ok { color: #4ecb5d; font-weight: bold; }
+#end-bombs .no { color: #ff6b5e; font-weight: bold; }
+#again-btn, #retry-btn {
+  margin-top: 10px;
+  font-size: 22px; font-weight: bold;
+  padding: 12px 30px;
+  background: #ffb000; color: #1a1208;
+  border: none; border-radius: 8px;
+  cursor: pointer;
+}
